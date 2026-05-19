@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Our Process | Stackly Automotive</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --gold: #00d2ff; --gold-light: #3a7bd5; --dark: #0b0f19; --dark2: #151b29; --dark3: #1e2638; --surface: #0f1322; --text: #f0f4f8; --muted: #8b9bb4; --border: rgba(0,210,255,0.15); --border-bright: rgba(0,210,255,0.4); }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--text); font-family: 'Outfit', sans-serif; font-weight: 300; letter-spacing: 0.03em; overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 4rem; background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, transparent 100%); border-bottom: 1px solid rgba(201,168,76,0.08); backdrop-filter: blur(8px); }
+  .logo { color: var(--gold); text-decoration: none; display: flex; align-items: center; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  .nav-cta { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 0.55rem 1.6rem; font-family: 'Outfit', sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+  .nav-cta:hover { background: var(--gold); color: var(--dark); }
+  .page-hero { padding: 10rem 4rem 5rem; background: var(--surface); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .page-hero::before { content: ''; position: absolute; top: -50%; right: -10%; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(0,210,255,0.05) 0%, transparent 70%); }
+  .page-tag { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
+  .page-tag::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
+  .page-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5rem); font-weight: 300; line-height: 1.1; }
+  .page-title em { font-style: italic; color: var(--gold-light); }
+  .section { padding: 5rem 4rem; }
+  .btn-primary { background: var(--gold); color: var(--dark); border: none; padding: 1rem 2.5rem; font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: var(--gold-light); }
+  .process-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+  .step { display: grid; grid-template-columns: 60px 1fr; gap: 1.5rem; padding: 2rem 0; border-bottom: 1px solid var(--border); transition: padding 0.3s; }
+  .step:first-child { border-top: 1px solid var(--border); }
+  .step:hover { padding-left: 0.5rem; }
+  .step-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 300; color: var(--border-bright); line-height: 1; }
+  .step h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 400; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+  .value-card { background: var(--dark2); border: 1px solid var(--border); padding: 2rem; margin-bottom: 1.5rem; border-left: 3px solid var(--gold); }
+  .value-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .value-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+  footer { background: var(--dark2); border-top: 1px solid var(--border); padding: 4rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; }
+  .footer-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.8; max-width: 280px; }
+  .footer-col h4 { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; font-weight: 600; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .footer-col ul a { font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+  .footer-col ul a:hover { color: var(--text); }
+  .footer-bottom { background: var(--dark); padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); }
+  .footer-bottom p { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; }
+  @media (max-width: 900px) { nav { padding: 1rem 2rem; } .nav-links { display: none; } .page-hero { padding: 7rem 2rem 3rem; } .section { padding: 3rem 2rem; } .process-grid { grid-template-columns: 1fr; gap: 3rem; } footer { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 2rem; text-align: center; } .footer-desc { margin: 0 auto; } .footer-col ul { align-items: center; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">
+    <img src="image (1) (2).webp" alt="Stackly Logo" style="height: 45px; width: auto; max-width: 250px; object-fit: contain;">
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="process.html" class="active">Our Process</a></li>
+    <li><a href="booking.html">Book</a></li>
+    <li><a href="blogs.html">Blogs</a></li>
+    <li><a href="testimonials.html">Clients</a></li>
+  </ul>
+  <a href="login.html" class="nav-cta">Log In</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-tag">How It Works</div>
+  <h1 class="page-title">The Stackly<br><em>Experience</em></h1>
+</div>
+
+<section class="section">
+  <div class="process-grid">
+    <div>
+      <p style="font-size:0.9rem;color:var(--muted);line-height:1.9;margin-bottom:3rem;">
+        Every vehicle that enters our workshop is treated with the same reverence as if it were our own. We follow a meticulous process to ensure perfection at every stage — from your first enquiry to final handover.
+      </p>
+      <div class="step">
+        <div class="step-num">01</div>
+        <div><h3>Consultation</h3><p>Book online or call us. We discuss your vehicle's needs and craft a tailored service plan with transparent pricing — no surprises, no hidden fees.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div><h3>Inspection & Diagnosis</h3><p>Our master technicians conduct a thorough multi-point inspection, documenting everything with high-resolution photography and a detailed written report.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div><h3>Precision Work</h3><p>Your vehicle is serviced using only OEM-grade or better components, with every step logged in your secure digital service record accessible via our client portal.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div><h3>Quality Assurance</h3><p>A senior technician validates all work before a final road test confirms the results meet our exacting standards. Only then is your vehicle prepared for handover.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div><h3>Handover & Aftercare</h3><p>We walk you through every item of work completed. Your service history is updated and we schedule any recommended follow-up, keeping your vehicle in peak condition year-round.</p></div>
+      </div>
+    </div>
+    <div>
+      <img src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=600&q=80" alt="Workshop" style="width:100%;height:380px;object-fit:cover;filter:brightness(0.7);margin-bottom:2rem;">
+      <div class="value-card"><h3>Transparency First</h3><p>You receive a full written quote before any work begins. We never proceed without your explicit approval, and any additional findings are communicated immediately.</p></div>
+      <div class="value-card"><h3>Specialist Knowledge</h3><p>Our technicians hold manufacturer accreditations across all major marques and attend continuous development programmes to stay ahead of evolving automotive technology.</p></div>
+      <div class="value-card"><h3>Lifetime Service Records</h3><p>Every interaction is logged in your vehicle's digital dossier — accessible to you at any time and invaluable when it comes to resale.</p></div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:4rem;">
+    <a href="booking.html" class="btn-primary">Start Your Journey</a>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <a href="index.html" class="logo" style="display:inline-block; margin-bottom: 1rem;">
+      <img src="image (1) (2).webp" alt="Stackly Logo" style="height: 60px; width: auto; object-fit: contain;">
+    </a>
+    <p class="footer-desc">Elite automotive services for discerning owners. Where precision meets passion, and every vehicle is treated as a work of art.</p>
+  </div>
+  <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Performance Tuning</a></li><li><a href="services.html">Detailing</a></li><li><a href="services.html">Full Service</a></li><li><a href="services.html">Bodywork</a></li><li><a href="services.html">Concierge</a></li></ul></div>
+  <div class="footer-col"><h4>Company</h4><ul><li><a href="index.html">About Stackly</a></li><li><a href="blogs.html">Our Blog</a></li><li><a href="testimonials.html">Clients</a></li><li><a href="booking.html">Contact</a></li></ul></div>
+  <div class="footer-col"><h4>Contact</h4><ul><li><a href="#">12 Prestige Drive, Whitefield</a></li><li><a href="tel:+918001234567">+91 800 123 4567</a></li><li><a href="mailto:hello@stackly.in">hello@stackly.in</a></li></ul></div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 Stackly Automotive. All rights reserved.</p>
+  <p>Privacy Policy · Terms of Service</p>
+</div>
+</body>
+</html>

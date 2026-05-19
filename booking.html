@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Book a Service | Stackly Automotive</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --gold: #00d2ff; --gold-light: #3a7bd5; --dark: #0b0f19; --dark2: #151b29; --dark3: #1e2638; --surface: #0f1322; --text: #f0f4f8; --muted: #8b9bb4; --border: rgba(0,210,255,0.15); --border-bright: rgba(0,210,255,0.4); }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--text); font-family: 'Outfit', sans-serif; font-weight: 300; letter-spacing: 0.03em; overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 4rem; background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, transparent 100%); border-bottom: 1px solid rgba(201,168,76,0.08); backdrop-filter: blur(8px); }
+  .logo { color: var(--gold); text-decoration: none; display: flex; align-items: center; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  .nav-cta { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 0.55rem 1.6rem; font-family: 'Outfit', sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+  .nav-cta:hover { background: var(--gold); color: var(--dark); }
+  .page-hero { padding: 10rem 4rem 5rem; background: var(--surface); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .page-hero::before { content: ''; position: absolute; top: -50%; right: -10%; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(0,210,255,0.05) 0%, transparent 70%); }
+  .page-tag { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
+  .page-tag::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
+  .page-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5rem); font-weight: 300; line-height: 1.1; }
+  .page-title em { font-style: italic; color: var(--gold-light); }
+  .booking-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 6rem; padding: 5rem 4rem; }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label { display: block; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; font-weight: 500; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; background: var(--surface); border: 1px solid var(--border); border-top-color: var(--border-bright); color: var(--text); padding: 0.9rem 1.2rem; font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 300; letter-spacing: 0.05em; outline: none; transition: border-color 0.3s; appearance: none; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--dark); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .btn-primary { background: var(--gold); color: var(--dark); border: none; padding: 1rem 2.5rem; font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; width: 100%; }
+  .btn-primary:hover { background: var(--gold-light); }
+  .info-block { border: 1px solid var(--border); padding: 2rem; margin-bottom: 1.5rem; }
+  .info-block p { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+  .info-block span { font-size: 0.9rem; color: var(--muted); line-height: 2; display: block; }
+  footer { background: var(--dark2); border-top: 1px solid var(--border); padding: 4rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; }
+  .footer-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.8; max-width: 280px; }
+  .footer-col h4 { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; font-weight: 600; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .footer-col ul a { font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+  .footer-col ul a:hover { color: var(--text); }
+  .footer-bottom { background: var(--dark); padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); }
+  .footer-bottom p { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; }
+  @media (max-width: 900px) { nav { padding: 1rem 2rem; } .nav-links { display: none; } .page-hero { padding: 7rem 2rem 3rem; } .booking-layout { grid-template-columns: 1fr; gap: 3rem; padding: 3rem 2rem; } .form-row { grid-template-columns: 1fr; } footer { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 2rem; text-align: center; } .footer-desc { margin: 0 auto; } .footer-col ul { align-items: center; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">
+    <img src="image (1) (2).webp" alt="Stackly Logo" style="height: 45px; width: auto; max-width: 250px; object-fit: contain;">
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="process.html">Our Process</a></li>
+    <li><a href="booking.html" class="active">Book</a></li>
+    <li><a href="blogs.html">Blogs</a></li>
+    <li><a href="testimonials.html">Clients</a></li>
+  </ul>
+  <a href="login.html" class="nav-cta">Log In</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-tag">Reserve Your Slot</div>
+  <h1 class="page-title">Book a<br><em>Service</em></h1>
+</div>
+
+<div class="booking-layout">
+  <div>
+    <p style="font-size:0.9rem;color:var(--muted);line-height:1.9;margin-bottom:2rem;">Our booking system is open around the clock. Select your preferred service, drop-off date, and a member of our team will confirm within the hour.</p>
+    <div class="info-block">
+      <p>Working Hours</p>
+      <span>Monday – Friday: 7:30am – 7:00pm<br>Saturday: 8:00am – 4:00pm<br>Sunday: Emergency only</span>
+    </div>
+    <div class="info-block">
+      <p>Location</p>
+      <span>12 Prestige Drive, Whitefield<br>Bengaluru, Karnataka 560066</span>
+    </div>
+    <div class="info-block">
+      <p>Get in Touch</p>
+      <span>+91 800 123 4567<br>hello@stackly.in</span>
+    </div>
+  </div>
+  <form onsubmit="handleBooking(event)">
+    <div class="form-row">
+      <div class="form-group"><label>First Name</label><input type="text" placeholder="James" required /></div>
+      <div class="form-group"><label>Last Name</label><input type="text" placeholder="Morrison" required /></div>
+    </div>
+    <div class="form-group"><label>Email Address</label><input type="email" placeholder="james@example.com" required /></div>
+    <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210" required /></div>
+    <div class="form-group"><label>Vehicle Make & Model</label><input type="text" placeholder="Porsche 911 GT3" required /></div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Service Required</label>
+        <select required>
+          <option value="" disabled selected>Select service</option>
+          <option>Performance Tuning</option>
+          <option>Protective Detailing</option>
+          <option>Full Service & MOT</option>
+          <option>Bodywork & Respray</option>
+          <option>Suspension & Geometry</option>
+          <option>Concierge Collection</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Preferred Date</label><input type="date" required /></div>
+    </div>
+    <div class="form-group"><label>Additional Notes</label><textarea placeholder="Any specific concerns or requests…"></textarea></div>
+    <button type="submit" class="btn-primary">Request Booking</button>
+  </form>
+</div>
+
+<footer>
+  <div>
+    <a href="index.html" class="logo" style="display:inline-block; margin-bottom: 1rem;">
+      <img src="image (1) (2).webp" alt="Stackly Logo" style="height: 60px; width: auto; object-fit: contain;">
+    </a>
+    <p class="footer-desc">Elite automotive services for discerning owners. Where precision meets passion, and every vehicle is treated as a work of art.</p>
+  </div>
+  <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Performance Tuning</a></li><li><a href="services.html">Detailing</a></li><li><a href="services.html">Full Service</a></li><li><a href="services.html">Bodywork</a></li><li><a href="services.html">Concierge</a></li></ul></div>
+  <div class="footer-col"><h4>Company</h4><ul><li><a href="index.html">About Stackly</a></li><li><a href="blogs.html">Our Blog</a></li><li><a href="testimonials.html">Clients</a></li><li><a href="booking.html">Contact</a></li></ul></div>
+  <div class="footer-col"><h4>Contact</h4><ul><li><a href="#">12 Prestige Drive, Whitefield</a></li><li><a href="tel:+918001234567">+91 800 123 4567</a></li><li><a href="mailto:hello@stackly.in">hello@stackly.in</a></li></ul></div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 Stackly Automotive. All rights reserved.</p>
+  <p>Privacy Policy · Terms of Service</p>
+</div>
+<script>
+function handleBooking(e) { e.preventDefault(); alert('Thank you! We will confirm your booking within the hour.'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Stackly | Elite Automotive Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+ 
+      :root {
+        --gold: #00d2ff;
+        --gold-light: #3a7bd5;
+        --dark: #0b0f19;
+        --dark2: #151b29;
+        --dark3: #1e2638;
+        --surface: #0f1322;
+        --text: #f0f4f8;
+        --muted: #8b9bb4;
+        --border: rgba(0, 210, 255, 0.15);
+        --border-bright: rgba(0, 210, 255, 0.4);
+      }
+ 
+      html {
+        scroll-behavior: smooth;
+      }
+ 
+      body {
+        background: var(--dark);
+        color: var(--text);
+        font-family: "Outfit", sans-serif;
+        font-weight: 300;
+        letter-spacing: 0.03em;
+        overflow-x: hidden;
+      }
+ 
+      img {
+        transition: filter 0.3s ease;
+        cursor: pointer;
+      }
+      img:active {
+        filter: sepia(1) hue-rotate(150deg) saturate(2) brightness(0.6) !important;
+      }
+      .img-clicked {
+        filter: sepia(1) hue-rotate(120deg) saturate(1.6) brightness(0.85) !important;
+        transform: scale(0.98);
+        transition:
+          filter 0.2s ease,
+          transform 0.2s ease;
+      }
+ 
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        padding: 0.8rem 4rem;
+        background: linear-gradient(
+          to bottom,
+          rgba(10, 10, 10, 0.95) 0%,
+          transparent 100%
+        );
+        border-bottom: 1px solid rgba(201, 168, 76, 0.08);
+        backdrop-filter: blur(8px);
+      }
+ 
+      .logo {
+        font-family: "Outfit", sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: 0.25em;
+        color: var(--gold);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .logo-mark {
+        width: 32px;
+        height: 32px;
+        border: 1.5px solid var(--gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        font-weight: 700;
+      }
+ 
+      .nav-links {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        list-style: none;
+        align-items: center;
+        flex-wrap: nowrap;
+        overflow: hidden;
+        padding-bottom: 0;
+        flex: 1;
+        min-width: 0;
+      }
+      .nav-links li {
+        list-style: none;
+        flex: 0 0 auto;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transition:
+          color 0.3s,
+          background 0.3s;
+        padding: 0.4rem 0.2rem;
+      }
+ 
+      .nav-cta.desktop-login {
+        justify-self: end;
+      }
+      .nav-links a:hover {
+        color: var(--gold);
+      }
+      .nav-links a.active,
+      .nav-links a:focus-visible {
+        background: var(--gold);
+        color: var(--dark);
+        border-radius: 999px;
+        padding: 0.5rem 0.9rem;
+      }
+      .desktop-login {
+        display: inline-flex;
+      }
+      .mobile-login {
+        display: none;
+      }
+      .nav-links a.nav-cta {
+        padding: 0.55rem 1rem;
+        border-radius: 8px;
+        border: 1px solid var(--gold);
+        background: transparent;
+        color: var(--gold);
+      }
+      .nav-links a.nav-cta:hover {
+        background: var(--gold);
+        color: var(--dark);
+      }
+ 
+      .nav-cta {
+        background: transparent;
+        border: 1px solid var(--gold);
+        color: var(--gold);
+        padding: 0.55rem 1.6rem;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+      }
+      .nav-cta:hover {
+        background: var(--gold);
+        color: var(--dark);
+      }
+      .nav-cta:active {
+        background: #ffffff;
+        border-color: #ffffff;
+        color: var(--dark);
+        transform: scale(0.95);
+      }
+ 
+      /* HERO */
+      .hero {
+        min-height: calc(100vh - 100px);
+        display: grid;
+        grid-template-columns: minmax(320px, 1.2fr) minmax(320px, 0.8fr);
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding-top: 5rem;
+      }
+ 
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 4rem 4rem;
+        position: relative;
+        z-index: 2;
+      }
+ 
+      .hero-tag {
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .hero-tag::before {
+        content: "";
+        display: block;
+        width: 40px;
+        height: 1px;
+        background: var(--gold);
+      }
+ 
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(3rem, 5vw, 5.4rem);
+        font-weight: 300;
+        line-height: 1.05;
+        margin-bottom: 1.5rem;
+        color: var(--text);
+        text-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+        max-width: 680px;
+      }
+ 
+      .section-title {
+        color: var(--text);
+      }
+      .hero-title em {
+        font-style: italic;
+        color: var(--gold-light);
+      }
+ 
+      .hero-sub {
+        font-size: 1rem;
+        color: var(--muted);
+        max-width: 520px;
+        line-height: 1.9;
+        margin-bottom: 3rem;
+      }
+ 
+      .hero-actions {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+ 
+      .hero-features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+        margin-top: 1.8rem;
+        justify-content: flex-start;
+      }
+      .hero-feature {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        padding: 0.8rem 1.2rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text);
+      }
+ 
+      .btn-primary {
+        background: var(--gold);
+        color: var(--dark);
+        border: none;
+        padding: 1rem 2.5rem;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-primary:hover {
+        background: var(--gold-light);
+      }
+      .btn-primary:active {
+        background: #ffffff;
+        color: var(--dark);
+        transform: scale(0.95);
+      }
+ 
+      .btn-ghost {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        font-family: "Outfit", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        transition: color 0.3s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .btn-ghost:hover {
+        color: var(--text);
+      }
+      .btn-ghost:active {
+        color: var(--gold);
+        transform: scale(0.95);
+      }
+      .btn-ghost::after {
+        content: none;
+      }
+ 
+      .hero-right {
+        position: relative;
+        overflow: hidden;
+        min-height: 520px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-img {
+        width: 100%;
+        min-height: 100%;
+        height: auto;
+        object-fit: cover;
+        object-position: center;
+        filter: brightness(0.75) saturate(0.9);
+      }
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          rgba(11, 15, 25, 0.92) 0%,
+          rgba(11, 15, 25, 0.75) 32%,
+          rgba(11, 15, 25, 0.3) 56%,
+          rgba(11, 15, 25, 0.15) 76%,
+          transparent 100%
+        );
+      }
+ 
+      .hero-stats {
+        position: absolute;
+        bottom: 6rem;
+        right: 4rem;
+        z-index: 2;
+        display: flex;
+        gap: 3rem;
+      }
+      .stat {
+        text-align: center;
+      }
+      .stat-num {
+        font-family: "Playfair Display", serif;
+        font-size: 2.8rem;
+        font-weight: 300;
+        color: var(--gold);
+        display: block;
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 0.65rem;
+        color: var(--muted);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-top: 0.3rem;
+      }
+ 
+      /* DIVIDER */
+      .divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        padding: 2rem 4rem;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+      .divider span {
+        font-size: 0.65rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .divider-dot {
+        width: 4px;
+        height: 4px;
+        background: var(--gold);
+        border-radius: 50%;
+      }
+ 
+      /* SERVICES */
+      .section {
+        padding: 7rem 4rem;
+      }
+ 
+      .section-tag {
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1rem;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.5rem, 4vw, 4rem);
+        font-weight: 300;
+        line-height: 1.1;
+        margin-bottom: 1rem;
+      }
+ 
+      .section-copy {
+        font-size: 0.95rem;
+        color: var(--muted);
+        line-height: 1.9;
+        max-width: 620px;
+        margin-bottom: 2.5rem;
+      }
+ 
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+      }
+ 
+      .service-card {
+        background: var(--dark2);
+        padding: 3rem 2.5rem;
+        transition: background 0.3s;
+        cursor: default;
+        position: relative;
+        overflow: hidden;
+      }
+      .service-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--gold);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s;
+      }
+      .service-card:hover {
+        background: var(--dark3);
+      }
+      .service-card:hover::before {
+        transform: scaleX(1);
+      }
+ 
+      .service-num {
+        font-size: 0.65rem;
+        color: var(--gold);
+        letter-spacing: 0.2em;
+        margin-bottom: 2rem;
+        font-weight: 500;
+      }
+      .service-icon {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        display: block;
+      }
+      .service-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        font-weight: 400;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+      }
+      .service-desc {
+        font-size: 0.85rem;
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 2rem;
+      }
+      .service-link {
+        font-size: 0.7rem;
+        color: var(--gold);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: gap 0.3s;
+      }
+      .service-card:hover .service-link {
+        gap: 0.8rem;
+      }
+ 
+      /* PROCESS */
+      .process-section {
+        padding: 7rem 4rem;
+        background: var(--surface);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        align-items: center;
+      }
+ 
+      .process-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+ 
+      .step {
+        display: grid;
+        grid-template-columns: 60px 1fr;
+        gap: 1.5rem;
+        padding: 2rem 0;
+        border-bottom: 1px solid var(--border);
+        transition: padding 0.3s;
+      }
+      .step:first-child {
+        border-top: 1px solid var(--border);
+      }
+      .step:hover {
+        padding-left: 0.5rem;
+      }
+ 
+      .step-num {
+        font-family: "Playfair Display", serif;
+        font-size: 3rem;
+        font-weight: 300;
+        color: var(--border-bright);
+        line-height: 1;
+      }
+      .step h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        font-weight: 400;
+        margin-bottom: 0.5rem;
+      }
+      .step p {
+        font-size: 0.85rem;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+ 
+      /* BOOKING FORM */
+      .booking-section {
+        padding: 7rem 4rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+      }
+ 
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.6rem;
+        font-weight: 500;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top-color: var(--border-bright);
+        color: var(--text);
+        padding: 0.9rem 1.2rem;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 300;
+        letter-spacing: 0.05em;
+        outline: none;
+        transition: border-color 0.3s;
+        appearance: none;
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: var(--gold);
+      }
+      .form-group select option {
+        background: var(--dark);
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+ 
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+ 
+      /* TESTIMONIALS & BLOGS */
+      .blogs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+ 
+      .testimonials {
+        padding: 7rem 4rem;
+        background: var(--dark2);
+        text-align: center;
+      }
+ 
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        margin-top: 4rem;
+      }
+ 
+      .testimonial-card {
+        padding: 2.5rem;
+        border: 1px solid var(--border);
+        position: relative;
+      }
+      .testimonial-card::before {
+        content: '"';
+        font-family: "Playfair Display", serif;
+        font-size: 5rem;
+        color: var(--gold);
+        opacity: 0.3;
+        position: absolute;
+        top: 0.5rem;
+        right: 1.5rem;
+        line-height: 1;
+      }
+ 
+      .testimonial-text {
+        font-family: "Playfair Display", serif;
+        font-size: 1.1rem;
+        font-weight: 300;
+        font-style: italic;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        color: var(--text);
+      }
+ 
+      .testimonial-author {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+      .author-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--border-bright);
+        border: 1px solid var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--gold);
+        flex-shrink: 0;
+      }
+      .author-name {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text);
+        text-transform: capitalize;
+      }
+      .author-role {
+        font-size: 0.7rem;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+        margin-top: 0.2rem;
+      }
+ 
+      /* FOOTER */
+      footer {
+        background: var(--dark2);
+        border-top: 1px solid var(--border);
+        padding: 4rem;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 4rem;
+      }
+ 
+      .footer-brand .logo {
+        margin-bottom: 1.5rem;
+      }
+      .footer-desc {
+        font-size: 0.85rem;
+        color: var(--muted);
+        line-height: 1.8;
+        max-width: 280px;
+      }
+ 
+      .footer-col h4 {
+        font-size: 0.65rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .footer-col ul a {
+        font-size: 0.85rem;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .footer-col ul a:hover {
+        color: var(--text);
+      }
+ 
+      .footer-social {
+        display: flex;
+        gap: 0.9rem;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+      }
+      .footer-social a {
+        color: var(--muted);
+        font-size: 1.15rem;
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        transition: all 0.3s;
+      }
+      .footer-social a:hover,
+      .footer-social a:focus {
+        color: var(--gold);
+        border-color: var(--gold);
+        background: rgba(0, 210, 255, 0.08);
+      }
+ 
+      .footer-bottom {
+        background: var(--dark);
+        padding: 1.5rem 4rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid var(--border);
+      }
+      .footer-bottom p {
+        font-size: 0.7rem;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+      }
+ 
+      /* ANIMATIONS */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate {
+        animation: fadeUp 0.8s ease forwards;
+      }
+      .delay-1 {
+        animation-delay: 0.1s;
+      }
+      .delay-2 {
+        animation-delay: 0.2s;
+      }
+      .delay-3 {
+        animation-delay: 0.35s;
+      }
+      .delay-4 {
+        animation-delay: 0.5s;
+      }
+ 
+      /* MODAL */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(0, 0, 0, 0.85);
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(4px);
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal {
+        background: var(--dark2);
+        border: 1px solid var(--border-bright);
+        width: 90%;
+        max-width: 440px;
+        padding: 3rem;
+        position: relative;
+        animation: fadeUp 0.3s ease;
+      }
+      .modal-close {
+        position: absolute;
+        top: 1.2rem;
+        right: 1.5rem;
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .modal-close:hover {
+        color: var(--text);
+      }
+      .modal h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        font-weight: 300;
+        margin-bottom: 0.5rem;
+      }
+      .modal p {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 2rem;
+        line-height: 1.7;
+      }
+      .modal .form-group input {
+        background: var(--dark3);
+      }
+      .modal-links {
+        text-align: center;
+        margin-top: 1.5rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .modal-links a {
+        color: var(--gold);
+        text-decoration: none;
+      }
+      .modal-links a:hover {
+        text-decoration: underline;
+      }
+      .modal-tag {
+        font-size: 0.6rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.5rem;
+      }
+ 
+      .success-toast {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 300;
+        background: var(--dark2);
+        border: 1px solid var(--gold);
+        padding: 1rem 1.5rem;
+        font-size: 0.85rem;
+        display: none;
+        animation: fadeUp 0.3s ease;
+      }
+      .success-toast.show {
+        display: block;
+      }
+ 
+      /* RESPONSIVE / MOBILE VIEW */
+      @media (max-width: 900px) {
+        nav {
+          padding: 0.75rem 1.5rem;
+        }
+        .nav-links {
+          display: flex;
+          position: static;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 0.75rem;
+          background: transparent;
+          padding: 0;
+          margin: 0;
+          border: none;
+          max-height: none;
+          overflow: visible;
+          z-index: 1;
+          justify-content: center;
+          list-style: none;
+        }
+        .nav-links li {
+          width: auto;
+          list-style: none;
+        }
+        .nav-links a {
+          display: inline-flex;
+          width: auto;
+          padding: 0.65rem 0.35rem;
+          color: var(--text);
+          font-size: 0.9rem;
+          border-bottom: none;
+        }
+        .nav-links a:last-child {
+          border-bottom: none;
+        }
+        .nav-cta {
+          display: none;
+        }
+        .desktop-login {
+          display: none;
+        }
+        .mobile-login {
+          display: block;
+        }
+        .mobile-menu {
+          display: none !important;
+        }
+        .nav-links {
+          margin-top: 0.75rem;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          height: auto;
+          padding-top: 6rem;
+          min-height: auto;
+        }
+        .hero-left {
+          padding: 2rem;
+          align-items: center;
+          text-align: center;
+        }
+        .hero-actions {
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 1rem;
+        }
+        .hero-right {
+          height: auto;
+        }
+        .hero-right .hero-img {
+          min-height: 320px;
+        }
+        .hero-stats {
+          position: relative;
+          bottom: 0;
+          right: 0;
+          justify-content: center;
+          padding: 2rem;
+          background: var(--dark);
+          flex-wrap: wrap;
+        }
+        .process-section {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+          padding: 4rem 2rem;
+        }
+        .booking-section {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+          padding: 4rem 2rem;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .service-card {
+          padding: 2rem 1.25rem;
+        }
+        .service-name {
+          font-size: 1.35rem;
+        }
+        .service-desc {
+          font-size: 0.92rem;
+        }
+        .testimonials-grid {
+          display: flex;
+          overflow-x: auto;
+          gap: 1rem;
+          padding-bottom: 1.5rem;
+          scroll-snap-type: x mandatory;
+          scrollbar-width: none;
+        }
+        .testimonials-grid::-webkit-scrollbar {
+          display: none;
+        }
+        .testimonial-card {
+          min-width: 85vw;
+          scroll-snap-align: center;
+          text-align: left;
+          padding: 2rem;
+        }
+        .testimonials {
+          padding: 4rem 2rem;
+          text-align: center;
+        }
+        footer {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+          text-align: center;
+          padding: 4rem 2rem;
+        }
+        .footer-desc {
+          margin: 0 auto;
+        }
+        .footer-col ul {
+          align-items: center;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          align-items: center;
+          gap: 1rem;
+        }
+        .divider {
+          flex-wrap: wrap;
+          padding: 1rem;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .section {
+          padding: 4rem 2rem;
+        }
+        .section-title {
+          font-size: 2.5rem;
+        }
+        .blogs-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+
+ <body>
+    <!-- NAV -->
+    <nav>
+      <a href="index.html" class="logo" style="text-decoration: none">
+        <img
+          src="image (1) (2).webp"
+          alt="Stackly Logo"
+          style="
+            height: 50px;
+            width: auto;
+            max-width: 250px;
+            object-fit: contain;
+          "
+        />
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html" target="_blank">Services</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="booking.html" target="_blank">Book</a></li>
+        <li><a href="blogs.html" target="_blank">Blogs</a></li>
+        <li><a href="testimonials.html">Clients</a></li>
+        <li><a href="login.html" class="nav-cta mobile-login">Log In</a></li>
+      </ul>
+      <a href="login.html" class="nav-cta desktop-login">Log In</a>
+    </nav>
+ 
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <div class="hero-tag animate">Elite Automotive Services</div>
+        <h1 class="hero-title animate delay-1">
+          Precision.<br /><em>Crafted</em><br />for You.
+        </h1>
+        <p class="hero-sub animate delay-2">
+          We deliver premium automotive experiences through transparent
+          communication, expert planning, and flawless execution. Every vehicle
+          is treated as a high-value project from start to finish.
+        </p>
+        <div class="hero-actions animate delay-3">
+          <a href="#booking" class="btn-primary">Book a Service</a>
+          <a href="#services" class="btn-ghost">Explore Services</a>
+        </div>
+        <div class="hero-features animate delay-4">
+          <div class="hero-feature">Project-led vehicle care</div>
+          <div class="hero-feature">Real-time service updates</div>
+          <div class="hero-feature">Showroom-ready finish</div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img
+          class="hero-img"
+          src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=1200&q=80"
+          alt="Fast blurred car"
+        />
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-stats animate delay-4">
+        <div class="stat">
+          <span class="stat-num">18+</span>
+          <div class="stat-label">Years</div>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3.2k</span>
+          <div class="stat-label">Clients</div>
+        </div>
+        <div class="stat">
+          <span class="stat-num">99%</span>
+          <div class="stat-label">Satisfaction</div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- MARQUEE DIVIDER -->
+    <div class="divider">
+      <span>Porsche</span>
+      <div class="divider-dot"></div>
+      <span>Ferrari</span>
+      <div class="divider-dot"></div>
+      <span>Lamborghini</span>
+      <div class="divider-dot"></div>
+      <span>Bentley</span>
+      <div class="divider-dot"></div>
+      <span>Aston Martin</span>
+      <div class="divider-dot"></div>
+      <span>McLaren</span>
+      <div class="divider-dot"></div>
+      <span>Mercedes-AMG</span>
+      <div class="divider-dot"></div>
+      <span>BMW M</span>
+    </div>
+ 
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <div class="section-tag">What We Offer</div>
+      <h2 class="section-title">
+        Our
+        <em
+          style="
+            font-family: &quot;Playfair Display&quot;, serif;
+            font-style: italic;
+            color: var(--gold-light);
+          "
+          >signature</em
+        ><br />services
+      </h2>
+      <p class="section-copy">
+        Every service is managed as a premium automotive project, from
+        inspection to final delivery. We make your vehicle the centerpiece of a
+        polished, high-performance experience.
+      </p>
+ 
+      <div
+        class="services-grid"
+        style="
+          gap: 1.5rem;
+          background: transparent;
+          border: none;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        "
+      >
+        <div
+          id="service-performance"
+          class="service-card"
+          style="
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=500&q=80"
+            alt="Tuning"
+            style="width: 100%; height: 220px; object-fit: cover"
+          />
+          <div style="padding: 2.5rem">
+            <div class="service-num" style="margin-bottom: 1rem">01</div>
+            <div class="service-name">Performance Tuning</div>
+            <p class="service-desc">
+              Precision ECU mapping, dyno testing, and powertrain optimization
+              to unlock your vehicle's true potential.
+            </p>
+            <a href="#booking" class="service-link">Book Now →</a>
+          </div>
+        </div>
+        <div
+          id="service-detailing"
+          class="service-card"
+          style="
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=500&q=80"
+            alt="Detailing"
+            style="width: 100%; height: 220px; object-fit: cover"
+          />
+          <div style="padding: 2.5rem">
+            <div class="service-num" style="margin-bottom: 1rem">02</div>
+            <div class="service-name">Protective Detailing</div>
+            <p class="service-desc">
+              Ceramic coating, paint protection film, and nano-ceramic surface
+              treatments that endure for years.
+            </p>
+            <a href="#booking" class="service-link">Book Now →</a>
+          </div>
+        </div>
+        <div
+          id="service-full"
+          class="service-card"
+          style="
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=500&q=80"
+            alt="Service"
+            style="width: 100%; height: 220px; object-fit: cover"
+          />
+          <div style="padding: 2.5rem">
+            <div class="service-num" style="margin-bottom: 1rem">03</div>
+            <div class="service-name">Full Service & MOT</div>
+            <p class="service-desc">
+              Comprehensive mechanical inspection and maintenance by
+              marque-trained master technicians.
+            </p>
+            <a href="#booking" class="service-link">Book Now →</a>
+          </div>
+        </div>
+        <div
+          id="service-bodywork"
+          class="service-card"
+          style="
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=500&q=80"
+            alt="Bodywork"
+            style="width: 100%; height: 220px; object-fit: cover"
+          />
+          <div style="padding: 2.5rem">
+            <div class="service-num" style="margin-bottom: 1rem">04</div>
+            <div class="service-name">Bodywork & Respray</div>
+            <p class="service-desc">
+              Flawless paint restoration, panel beating, and custom respray in
+              any factory or bespoke finish.
+            </p>
+            <a href="#booking" class="service-link">Book Now →</a>
+          </div>
+        </div>
+        <div
+          id="service-suspension"
+          class="service-card"
+          style="
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=500&q=80"
+            alt="Suspension"
+            style="width: 100%; height: 220px; object-fit: cover"
+          />
+          <div style="padding: 2.5rem">
+            <div class="service-num" style="margin-bottom: 1rem">05</div>
+            <div class="service-name">Suspension & Geometry</div>
+            <p class="service-desc">
+              Corner-weighting, 4-wheel alignment, and bespoke suspension setup
+              for the road or track.
+            </p>
+            <a href="#booking" class="service-link">Book Now →</a>
+          </div>
+        </div>
+        <div
+          id="service-concierge"
+          class="service-card"
+          style="
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1542282088-fe8426682b8f?w=500&q=80"
+            alt="Collection"
+            style="width: 100%; height: 220px; object-fit: cover"
+          />
+          <div style="padding: 2.5rem">
+            <div class="service-num" style="margin-bottom: 1rem">06</div>
+            <div class="service-name">Concierge Collection</div>
+            <p class="service-desc">
+              White-glove pickup and delivery service. We collect, service, and
+              return your vehicle immaculate.
+            </p>
+            <a href="#booking" class="service-link">Book Now →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- PROCESS -->
+    <section id="process" class="process-section">
+      <div>
+        <div class="section-tag">How It Works</div>
+        <h2 class="section-title">
+          The Stackly<br /><em
+            style="
+              font-family: &quot;Playfair Display&quot;, serif;
+              font-style: italic;
+              color: var(--gold-light);
+            "
+            >experience</em
+          >
+        </h2>
+        <p
+          style="
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.9;
+            max-width: 380px;
+          "
+        >
+          Every vehicle that enters our workshop is treated with the same
+          reverence as if it were our own. We follow a meticulous process to
+          ensure perfection at every stage.
+        </p>
+      </div>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <h3>Consultation</h3>
+            <p>
+              Book online or call us. We discuss your vehicle's needs and craft
+              a tailored service plan with transparent pricing.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <h3>Inspection & Diagnosis</h3>
+            <p>
+              Our master technicians conduct a thorough multi-point inspection,
+              documenting everything with high-resolution photography.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <h3>Precision Work</h3>
+            <p>
+              Your vehicle is serviced using only OEM-grade or better
+              components, with every step logged in your digital service record.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div>
+            <h3>Quality Assurance</h3>
+            <p>
+              A senior technician validates all work before a final road test
+              confirms the results meet our exacting standards.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- BOOKING -->
+    <section id="booking" class="booking-section">
+      <div>
+        <div class="section-tag">Reserve Your Slot</div>
+        <h2 class="section-title">
+          Book a<br /><em
+            style="
+              font-family: &quot;Playfair Display&quot;, serif;
+              font-style: italic;
+              color: var(--gold-light);
+            "
+            >service</em
+          >
+        </h2>
+        <p
+          style="
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 2rem;
+          "
+        >
+          Our booking system is open around the clock. Select your preferred
+          service, drop-off date, and a member of our team will confirm within
+          the hour.
+        </p>
+        <div style="border: 1px solid var(--border); padding: 2rem">
+          <p
+            style="
+              font-size: 0.7rem;
+              letter-spacing: 0.15em;
+              text-transform: uppercase;
+              color: var(--gold);
+              margin-bottom: 0.8rem;
+            "
+          >
+            Working Hours
+          </p>
+          <p style="font-size: 0.9rem; color: var(--muted); line-height: 2">
+            Monday – Friday: 7:30am – 7:00pm<br />
+            Saturday: 8:00am – 4:00pm<br />
+            Sunday: Emergency only
+          </p>
+        </div>
+      </div>
+      <form onsubmit="handleBooking(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="James" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Morrison" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="james@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Vehicle Make & Model</label>
+          <input type="text" placeholder="Porsche 911 GT3" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Service Required</label>
+            <select required>
+              <option value="" disabled selected>Select service</option>
+              <option>Performance Tuning</option>
+              <option>Protective Detailing</option>
+              <option>Full Service & MOT</option>
+              <option>Bodywork & Respray</option>
+              <option>Suspension & Geometry</option>
+              <option>Concierge Collection</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Additional Notes</label>
+          <textarea placeholder="Any specific concerns or requests…"></textarea>
+        </div>
+        <button
+          type="submit"
+          class="btn-primary"
+          style="width: 100%; padding: 1.1rem"
+        >
+          Request Booking
+        </button>
+      </form>
+    </section>
+ 
+    <!-- GALLERY -->
+    <section class="section" style="padding-top: 0; padding-bottom: 2rem">
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 1rem;
+        "
+      >
+        <img
+          src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&q=80"
+          alt="Supercar"
+          style="
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: brightness(0.8) saturate(0.8);
+            transition: filter 0.3s;
+          "
+          onmouseover="this.style.filter = 'brightness(1) saturate(1)'"
+          onmouseout="this.style.filter = 'brightness(0.8) saturate(0.8)'"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=400&q=80"
+          alt="Engine"
+          style="
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: brightness(0.8) saturate(0.8);
+            transition: filter 0.3s;
+          "
+          onmouseover="this.style.filter = 'brightness(1) saturate(1)'"
+          onmouseout="this.style.filter = 'brightness(0.8) saturate(0.8)'"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=400&q=80"
+          alt="Mercedes"
+          style="
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: brightness(0.8) saturate(0.8);
+            transition: filter 0.3s;
+          "
+          onmouseover="this.style.filter = 'brightness(1) saturate(1)'"
+          onmouseout="this.style.filter = 'brightness(0.8) saturate(0.8)'"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=400&q=80"
+          alt="Detailing"
+          style="
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: brightness(0.8) saturate(0.8);
+            transition: filter 0.3s;
+          "
+          onmouseover="this.style.filter = 'brightness(1) saturate(1)'"
+          onmouseout="this.style.filter = 'brightness(0.8) saturate(0.8)'"
+        />
+      </div>
+    </section>
+ 
+    <!-- BLOGS -->
+    <section id="blogs" class="section">
+      <div class="section-tag">Latest News</div>
+      <h2 class="section-title">
+        Automotive
+        <em
+          style="
+            font-family: &quot;Playfair Display&quot;, serif;
+            font-style: italic;
+            color: var(--gold-light);
+          "
+          >insights</em
+        >
+      </h2>
+ 
+      <div class="blogs-grid">
+        <!-- Blog 1 -->
+        <div
+          style="
+            background: var(--dark2);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: transform 0.3s;
+          "
+          onmouseover="this.style.transform = 'translateY(-10px)'"
+          onmouseout="this.style.transform = 'translateY(0)'"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=600&q=80"
+            alt="V8 Engine"
+            style="
+              width: 100%;
+              height: 250px;
+              object-fit: cover;
+              filter: brightness(0.8);
+            "
+          />
+          <div style="padding: 2rem">
+            <div
+              style="
+                font-size: 0.65rem;
+                color: var(--gold);
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                margin-bottom: 1rem;
+              "
+            >
+              May 18, 2026
+            </div>
+            <h3
+              style="
+                font-family: &quot;Playfair Display&quot;, serif;
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+                color: var(--text);
+              "
+            >
+              The Future of V8 Performance
+            </h3>
+            <p
+              style="
+                font-size: 0.85rem;
+                color: var(--muted);
+                line-height: 1.6;
+                margin-bottom: 1.5rem;
+              "
+            >
+              As electrification takes over, what does the future hold for
+              naturally aspirated V8 engines in modern supercars?
+            </p>
+            <a href="#" class="service-link">Read More →</a>
+          </div>
+        </div>
+ 
+        <!-- Blog 2 -->
+        <div
+          style="
+            background: var(--dark2);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: transform 0.3s;
+          "
+          onmouseover="this.style.transform = 'translateY(-10px)'"
+          onmouseout="this.style.transform = 'translateY(0)'"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&q=80"
+            alt="Ceramic Coating"
+            style="
+              width: 100%;
+              height: 250px;
+              object-fit: cover;
+              filter: brightness(0.8);
+            "
+          />
+          <div style="padding: 2rem">
+            <div
+              style="
+                font-size: 0.65rem;
+                color: var(--gold);
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                margin-bottom: 1rem;
+              "
+            >
+              May 12, 2026
+            </div>
+            <h3
+              style="
+                font-family: &quot;Playfair Display&quot;, serif;
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+                color: var(--text);
+              "
+            >
+              Ceramic Coating vs PPF
+            </h3>
+            <p
+              style="
+                font-size: 0.85rem;
+                color: var(--muted);
+                line-height: 1.6;
+                margin-bottom: 1.5rem;
+              "
+            >
+              Understanding the key differences between Ceramic Coating and
+              Paint Protection Film for your luxury vehicle.
+            </p>
+            <a href="#" class="service-link">Read More →</a>
+          </div>
+        </div>
+ 
+        <!-- Blog 3 -->
+        <div
+          style="
+            background: var(--dark2);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: transform 0.3s;
+          "
+          onmouseover="this.style.transform = 'translateY(-10px)'"
+          onmouseout="this.style.transform = 'translateY(0)'"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=80"
+            alt="Track Day"
+            style="
+              width: 100%;
+              height: 250px;
+              object-fit: cover;
+              filter: brightness(0.8);
+            "
+          />
+          <div style="padding: 2rem">
+            <div
+              style="
+                font-size: 0.65rem;
+                color: var(--gold);
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                margin-bottom: 1rem;
+              "
+            >
+              Apr 28, 2026
+            </div>
+            <h3
+              style="
+                font-family: &quot;Playfair Display&quot;, serif;
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+                color: var(--text);
+              "
+            >
+              Track Day Preparation
+            </h3>
+            <p
+              style="
+                font-size: 0.85rem;
+                color: var(--muted);
+                line-height: 1.6;
+                margin-bottom: 1.5rem;
+              "
+            >
+              Essential steps and alignment settings you must consider before
+              taking your supercar to the circuit.
+            </p>
+            <a href="#" class="service-link">Read More →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- MEET THE MASTERS -->
+    <section
+      id="team"
+      class="section"
+      style="background: var(--dark); border-top: 1px solid var(--border)"
+    >
+      <div class="section-tag">The Talent Behind the Metal</div>
+      <h2 class="section-title">
+        Meet the
+        <em
+          style="
+            font-family: &quot;Playfair Display&quot;, serif;
+            font-style: italic;
+            color: var(--gold-light);
+          "
+          >Masters</em
+        >
+      </h2>
+      <p class="section-copy">
+        Our master technicians combine decades of motorsport engineering and
+        premium marque experience. They don't just repair—they refine,
+        re-engineer, and restore your vehicle's soul.
+      </p>
+ 
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 2rem;
+          margin-top: 4rem;
+        "
+      >
+        <!-- Team Member 1 -->
+        <div style="text-align: center">
+          <div
+            style="
+              width: 200px;
+              height: 200px;
+              margin: 0 auto 1.5rem;
+              border-radius: 50%;
+              overflow: hidden;
+              border: 2px solid var(--gold);
+              padding: 4px;
+            "
+          >
+            <img
+              src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=400&q=80"
+              alt="David Reynolds"
+              style="
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 50%;
+                filter: grayscale(100%) contrast(1.2);
+              "
+            />
+          </div>
+          <h3
+            style="
+              font-family: &quot;Playfair Display&quot;, serif;
+              font-size: 1.5rem;
+              margin-bottom: 0.5rem;
+              color: var(--text);
+            "
+          >
+            David Reynolds
+          </h3>
+          <div
+            style="
+              font-size: 0.75rem;
+              color: var(--gold);
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              margin-bottom: 1rem;
+            "
+          >
+            Head of Performance
+          </div>
+          <p
+            style="
+              font-size: 0.85rem;
+              color: var(--muted);
+              line-height: 1.6;
+              padding: 0 1rem;
+            "
+          >
+            Ex-Formula 2 race engineer. David brings telemetry-driven precision
+            and uncompromising standards to every engine tune.
+          </p>
+        </div>
+ 
+        <!-- Team Member 2 -->
+        <div style="text-align: center">
+          <div
+            style="
+              width: 200px;
+              height: 200px;
+              margin: 0 auto 1.5rem;
+              border-radius: 50%;
+              overflow: hidden;
+              border: 2px solid var(--gold);
+              padding: 4px;
+            "
+          >
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80"
+              alt="Marcus Chen"
+              style="
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 50%;
+                filter: grayscale(100%) contrast(1.2);
+              "
+            />
+          </div>
+          <h3
+            style="
+              font-family: &quot;Playfair Display&quot;, serif;
+              font-size: 1.5rem;
+              margin-bottom: 0.5rem;
+              color: var(--text);
+            "
+          >
+            Marcus Chen
+          </h3>
+          <div
+            style="
+              font-size: 0.75rem;
+              color: var(--gold);
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              margin-bottom: 1rem;
+            "
+          >
+            Master Detailer
+          </div>
+          <p
+            style="
+              font-size: 0.85rem;
+              color: var(--muted);
+              line-height: 1.6;
+              padding: 0 1rem;
+            "
+          >
+            With over 15 years in Concours d'Elegance preparation, Marcus
+            ensures your finish outshines the factory standard.
+          </p>
+        </div>
+ 
+        <!-- Team Member 3 -->
+        <div style="text-align: center">
+          <div
+            style="
+              width: 200px;
+              height: 200px;
+              margin: 0 auto 1.5rem;
+              border-radius: 50%;
+              overflow: hidden;
+              border: 2px solid var(--gold);
+              padding: 4px;
+            "
+          >
+            <img
+              src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?w=400&q=80"
+              alt="Elena Rostova"
+              style="
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 50%;
+                filter: grayscale(100%) contrast(1.2);
+              "
+            />
+          </div>
+          <h3
+            style="
+              font-family: &quot;Playfair Display&quot;, serif;
+              font-size: 1.5rem;
+              margin-bottom: 0.5rem;
+              color: var(--text);
+            "
+          >
+            Elena Rostova
+          </h3>
+          <div
+            style="
+              font-size: 0.75rem;
+              color: var(--gold);
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              margin-bottom: 1rem;
+            "
+          >
+            Lead Diagnostician
+          </div>
+          <p
+            style="
+              font-size: 0.85rem;
+              color: var(--muted);
+              line-height: 1.6;
+              padding: 0 1rem;
+            "
+          >
+            Specializing in complex electrical architectures for modern
+            hypercars and legacy European classics.
+          </p>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="testimonials">
+      <div class="section-tag">Client Testimonials</div>
+      <h2 class="section-title">
+        Trusted by owners who expect the
+        <em
+          style="
+            font-family: &quot;Playfair Display&quot;, serif;
+            font-style: italic;
+            color: var(--gold-light);
+          "
+          >best</em
+        >
+      </h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-text">
+            Stackly transformed my 911 beyond recognition.<br />Every detail was
+            checked, tuned, and polished with expert care.<br />The performance
+            tuning added 40bhp and the car now feels alive in every gear.<br />Communication
+            was proactive and I received regular progress updates.<br />This is
+            the premium partner I trust for every high-end service.
+          </p>
+          <div class="testimonial-author">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80"
+              alt="Arjun Rao"
+              class="author-avatar"
+              style="object-fit: cover; padding: 0"
+            />
+            <div>
+              <div class="author-name">Arjun Rao</div>
+              <div class="author-role">Porsche 911 GT3 RS · Bangalore</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">
+            The concierge service is worth every rupee.<br />They collected my
+            AMG, serviced it to perfection, and returned it cleaner than the day
+            I bought it.<br />The entire process was smooth, professional, and
+            exactly on time.<br />I appreciated the personalized attention at
+            every stage.<br />I won't trust my car with anyone else now.
+          </p>
+          <div class="testimonial-author">
+            <img
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80"
+              alt="Priya Sharma"
+              class="author-avatar"
+              style="object-fit: cover; padding: 0"
+            />
+            <div>
+              <div class="author-name">Priya Sharma</div>
+              <div class="author-role">Mercedes-AMG GT · Mumbai</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">
+            Absolutely impeccable work on the bodywork repair and respray.<br />The
+            finish matched factory standard so precisely the dealer couldn't
+            tell the difference.<br />The team handled every detail with care
+            and respect for my car.<br />The result exceeded my expectations and
+            the surface is flawless.<br />I am extremely impressed with their
+            craftsmanship.
+          </p>
+          <div class="testimonial-author">
+            <img
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80"
+              alt="Vikram Khanna"
+              class="author-avatar"
+              style="object-fit: cover; padding: 0"
+            />
+            <div>
+              <div class="author-name">Vikram Khanna</div>
+              <div class="author-role">Ferrari 488 · Delhi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-brand">
+        <a
+          href="index.html"
+          class="logo"
+          style="
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+          "
+        >
+          <img
+            src="image (1) (2).webp"
+            alt="Stackly Logo"
+            style="
+              height: 80px;
+              width: auto;
+              max-width: 250px;
+              object-fit: cover;
+              object-position: center;
+            "
+          />
+        </a>
+        <p class="footer-desc">
+          Elite automotive services for discerning owners. Where precision meets
+          passion, and every vehicle is treated as a work of art.
+        </p>
+        <div class="footer-social">
+          <a href="404.html"><i class="fa-brands fa-instagram"></i></a>
+          <a href="404.html"><i class="fa-brands fa-twitter"></i></a>
+          <a href="404.html"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="404.html"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#service-performance">Performance Tuning</a></li>
+          <li><a href="#service-detailing">Detailing</a></li>
+          <li><a href="#service-full">Full Service</a></li>
+          <li><a href="#service-bodywork">Bodywork</a></li>
+          <li><a href="#service-concierge">Concierge</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="company-links">
+          <li><a href="#home">About Stackly</a></li>
+          <li><a href="#blogs">Our Blog</a></li>
+          <li><a href="#testimonials">Our Team</a></li>
+          <li><a href="#testimonials">Clients</a></li>
+          <li><a href="#booking">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">12 Prestige Drive, Whitefield</a></li>
+          <li><a href="tel:+918001234567">+91 800 123 4567</a></li>
+          <li><a href="mailto:hello@stackly.in">hello@stackly.in</a></li>
+        </ul>
+      </div>
+    </footer>
+    <div class="footer-bottom">
+      <p>© 2026 Stackly Automotive. All rights reserved.</p>
+      <p>Privacy Policy · Terms of Service</p>
+    </div>
+ 
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Add color-change effect on most image clicks, then redirect to 404
+        document.querySelectorAll("img").forEach((img) => {
+          if (img.closest("a.logo")) return;
+          img.style.cursor = "pointer";
+          img.addEventListener("click", (e) => {
+            // prevent default and stop the event from bubbling to parent anchors
+            e.preventDefault();
+            e.stopPropagation();
+            img.classList.add("img-clicked");
+            setTimeout(() => {
+              window.location.href = "404.html";
+            }, 350);
+          });
+        });
+ 
+        const logoLink = document.querySelector("a.logo");
+        if (logoLink) {
+          const refreshPage = (e) => {
+            e.preventDefault();
+            window.location.reload();
+          };
+          logoLink.addEventListener("click", refreshPage);
+          logoLink.addEventListener("touchstart", refreshPage);
+        }
+ 
+        const navLinks = document.querySelector(".nav-links");
+        if (navLinks) {
+          const links = navLinks.querySelectorAll("a");
+          links.forEach((link) => {
+            link.addEventListener("click", () => {
+              navLinks.classList.remove("mobile-open");
+              links.forEach((item) => item.classList.remove("active"));
+              link.classList.add("active");
+            });
+          });
+        }
+
+        // Redirect buttons
+        document
+          .querySelectorAll(
+            "button:not(.mobile-menu), .btn-primary, .btn-ghost, .service-link",
+          )
+          .forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              e.preventDefault();
+              window.location.href = "404.html";
+            });
+          });
+ 
+        // Handle form submit redirect to 404
+        const forms = document.querySelectorAll("form");
+        forms.forEach((form) => {
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            window.location.href = "404.html";
+          });
+        });
+ 
+        // Make Blog section cards clickable (select by class) and animate image then redirect
+        const blogsSection = document.getElementById("blogs");
+        if (blogsSection) {
+          const blogGrid = blogsSection.querySelector(".blogs-grid");
+          if (blogGrid) {
+            Array.from(blogGrid.children).forEach((card) => {
+              if (card.nodeType === 1) {
+                card.style.cursor = "pointer";
+                card.addEventListener("click", (e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  const img = card.querySelector("img");
+                  if (img) img.classList.add("img-clicked");
+                  setTimeout(() => {
+                    window.location.href = "404.html";
+                  }, 350);
+                });
+              }
+            });
+          }
+        }
+ 
+        // Redirect any link with 'blog' or 'video' in text (except company links and header nav)
+        document
+          .querySelectorAll("a:not(.company-links a):not(.nav-links a)")
+          .forEach((link) => {
+            const text = link.textContent.toLowerCase();
+            if (text.includes("blog") || text.includes("video")) {
+              link.addEventListener("click", (e) => {
+                e.preventDefault();
+                window.location.href = "404.html";
+              });
+            }
+          });
+      });
+    </script>
+  </body>
+ 

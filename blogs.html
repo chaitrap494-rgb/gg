@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Blog | Stackly Automotive</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --gold: #00d2ff; --gold-light: #3a7bd5; --dark: #0b0f19; --dark2: #151b29; --dark3: #1e2638; --surface: #0f1322; --text: #f0f4f8; --muted: #8b9bb4; --border: rgba(0,210,255,0.15); --border-bright: rgba(0,210,255,0.4); }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--text); font-family: 'Outfit', sans-serif; font-weight: 300; letter-spacing: 0.03em; overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 4rem; background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, transparent 100%); border-bottom: 1px solid rgba(201,168,76,0.08); backdrop-filter: blur(8px); }
+  .logo { color: var(--gold); text-decoration: none; display: flex; align-items: center; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  .nav-cta { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 0.55rem 1.6rem; font-family: 'Outfit', sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+  .nav-cta:hover { background: var(--gold); color: var(--dark); }
+  .page-hero { padding: 10rem 4rem 5rem; background: var(--surface); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .page-hero::before { content: ''; position: absolute; top: -50%; right: -10%; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(0,210,255,0.05) 0%, transparent 70%); }
+  .page-tag { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
+  .page-tag::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
+  .page-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5rem); font-weight: 300; line-height: 1.1; }
+  .page-title em { font-style: italic; color: var(--gold-light); }
+  .section { padding: 5rem 4rem; }
+  .blog-card { background: var(--dark2); border: 1px solid var(--border); overflow: hidden; transition: transform 0.3s, border-color 0.3s; }
+  .blog-card:hover { transform: translateY(-8px); border-color: var(--border-bright); }
+  .blog-date { font-size: 0.65rem; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
+  .blog-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1rem; color: var(--text); line-height: 1.3; }
+  .blog-excerpt { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .blog-link { font-size: 0.7rem; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; transition: gap 0.3s; }
+  .blog-card:hover .blog-link { gap: 0.9rem; }
+  .featured-blog { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--dark2); border: 1px solid var(--border); margin-bottom: 4rem; overflow: hidden; }
+  .featured-blog img { width: 100%; height: 100%; object-fit: cover; min-height: 400px; filter: brightness(0.75); }
+  .featured-content { padding: 3.5rem; display: flex; flex-direction: column; justify-content: center; }
+  .featured-tag { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); background: rgba(0,210,255,0.1); border: 1px solid var(--border-bright); padding: 0.3rem 0.8rem; display: inline-block; margin-bottom: 1.5rem; }
+  footer { background: var(--dark2); border-top: 1px solid var(--border); padding: 4rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; }
+  .footer-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.8; max-width: 280px; }
+  .footer-col h4 { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; font-weight: 600; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .footer-col ul a { font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+  .footer-col ul a:hover { color: var(--text); }
+  .footer-bottom { background: var(--dark); padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); }
+  .footer-bottom p { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; }
+  @media (max-width: 900px) { nav { padding: 1rem 2rem; } .nav-links { display: none; } .page-hero { padding: 7rem 2rem 3rem; } .section { padding: 3rem 2rem; } .featured-blog { grid-template-columns: 1fr; } .featured-blog img { min-height: 250px; } .featured-content { padding: 2rem; } footer { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 2rem; text-align: center; } .footer-desc { margin: 0 auto; } .footer-col ul { align-items: center; } }
+  .img-clicked {
+    filter: sepia(1) hue-rotate(120deg) saturate(1.6) brightness(0.85) !important;
+    transform: scale(0.98);
+    transition: filter 0.2s ease, transform 0.2s ease;
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">
+    <img src="image (1) (2).webp" alt="Stackly Logo" style="height: 45px; width: auto; max-width: 250px; object-fit: contain;">
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="process.html">Our Process</a></li>
+    <li><a href="booking.html">Book</a></li>
+    <li><a href="blogs.html" class="active">Blogs</a></li>
+    <li><a href="testimonials.html">Clients</a></li>
+  </ul>
+  <a href="login.html" class="nav-cta">Log In</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-tag">Latest News</div>
+  <h1 class="page-title">Automotive<br><em>Insights</em></h1>
+</div>
+
+<section class="section">
+  <!-- Featured Post -->
+  <div class="featured-blog">
+    <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800&q=80" alt="V8 Engine">
+    <div class="featured-content">
+      <span class="featured-tag">Featured</span>
+      <div class="blog-date">May 18, 2026</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:300;margin-bottom:1rem;line-height:1.2;">The Future of V8 Performance</h2>
+      <p style="font-size:0.9rem;color:var(--muted);line-height:1.8;margin-bottom:2rem;">As electrification takes over the automotive landscape, what does the future hold for naturally aspirated V8 engines in modern supercars? We explore the engineering decisions shaping the final generation of an iconic configuration.</p>
+      <a href="#" class="blog-link">Read Full Article →</a>
+    </div>
+  </div>
+
+  <!-- Blog Grid -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+    <div class="blog-card">
+      <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&q=80" alt="Ceramic Coating" style="width: 100%; height: 220px; object-fit: cover; filter: brightness(0.8);" />
+      <div style="padding: 2rem;">
+        <div class="blog-date">May 12, 2026</div>
+        <h3 class="blog-title">Ceramic Coating vs PPF: Which Is Right for You?</h3>
+        <p class="blog-excerpt">Understanding the key differences between ceramic coating and paint protection film to make the right choice for your luxury vehicle and driving habits.</p>
+        <a href="#" class="blog-link">Read More →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=80" alt="Track Day" style="width: 100%; height: 220px; object-fit: cover; filter: brightness(0.8);" />
+      <div style="padding: 2rem;">
+        <div class="blog-date">Apr 28, 2026</div>
+        <h3 class="blog-title">Track Day Preparation: The Complete Guide</h3>
+        <p class="blog-excerpt">Essential steps, alignment settings, and mechanical checks you must perform before taking your supercar to the circuit for a safe and fast day.</p>
+        <a href="#" class="blog-link">Read More →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=80" alt="ECU Tuning" style="width: 100%; height: 220px; object-fit: cover; filter: brightness(0.8);" />
+      <div style="padding: 2rem;">
+        <div class="blog-date">Apr 10, 2026</div>
+        <h3 class="blog-title">ECU Remapping: Myths vs Reality</h3>
+        <p class="blog-excerpt">Separating fact from fiction when it comes to engine remapping — what gains are realistic, what risks exist, and what a proper map actually involves.</p>
+        <a href="#" class="blog-link">Read More →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=600&q=80" alt="Paint Care" style="width: 100%; height: 220px; object-fit: cover; filter: brightness(0.8);" />
+      <div style="padding: 2rem;">
+        <div class="blog-date">Mar 22, 2026</div>
+        <h3 class="blog-title">Preserving Your Paint: A Seasonal Guide</h3>
+        <p class="blog-excerpt">How to protect your vehicle's paint through monsoon, summer heat, and winter dust — a practical guide from our detailing team.</p>
+        <a href="#" class="blog-link">Read More →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=600&q=80" alt="Wheels" style="width: 100%; height: 220px; object-fit: cover; filter: brightness(0.8);" />
+      <div style="padding: 2rem;">
+        <div class="blog-date">Mar 5, 2026</div>
+        <h3 class="blog-title">Wheel & Tyre Selection for Performance Cars</h3>
+        <p class="blog-excerpt">How offset, width, and compound choice interact with your suspension geometry — and why the wrong tyre can undo a perfect alignment.</p>
+        <a href="#" class="blog-link">Read More →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img src="https://images.unsplash.com/photo-1542282088-fe8426682b8f?w=600&q=80" alt="Service History" style="width: 100%; height: 220px; object-fit: cover; filter: brightness(0.8);" />
+      <div style="padding: 2rem;">
+        <div class="blog-date">Feb 18, 2026</div>
+        <h3 class="blog-title">Why a Full Service History Matters at Resale</h3>
+        <p class="blog-excerpt">The data is clear: a complete, stamped service history can add significant value to a used supercar. Here is how to keep yours impeccable.</p>
+        <a href="#" class="blog-link">Read More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <a href="index.html" class="logo" style="display:inline-block; margin-bottom: 1rem;">
+      <img src="image (1) (2).webp" alt="Stackly Logo" style="height: 60px; width: auto; object-fit: contain;">
+    </a>
+    <p class="footer-desc">Elite automotive services for discerning owners. Where precision meets passion, and every vehicle is treated as a work of art.</p>
+  </div>
+  <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Performance Tuning</a></li><li><a href="services.html">Detailing</a></li><li><a href="services.html">Full Service</a></li><li><a href="services.html">Bodywork</a></li><li><a href="services.html">Concierge</a></li></ul></div>
+  <div class="footer-col"><h4>Company</h4><ul><li><a href="index.html">About Stackly</a></li><li><a href="blogs.html">Our Blog</a></li><li><a href="testimonials.html">Clients</a></li><li><a href="booking.html">Contact</a></li></ul></div>
+  <div class="footer-col"><h4>Contact</h4><ul><li><a href="#">12 Prestige Drive, Whitefield</a></li><li><a href="tel:+918001234567">+91 800 123 4567</a></li><li><a href="mailto:hello@stackly.in">hello@stackly.in</a></li></ul></div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 Stackly Automotive. All rights reserved.</p>
+  <p>Privacy Policy · Terms of Service</p>
+</div>
+<script>
+  // Make images and blog cards show a color-change then redirect to 404
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('img').forEach(img => {
+      img.style.cursor = 'pointer';
+      img.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        img.classList.add('img-clicked');
+        setTimeout(() => { window.location.href = '404.html'; }, 350);
+      });
+    });
+
+    // Blog cards: animate inner image then redirect
+    document.querySelectorAll('.blog-card').forEach(card => {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const img = card.querySelector('img');
+        if (img) img.classList.add('img-clicked');
+        setTimeout(() => { window.location.href = '404.html'; }, 350);
+      });
+    });
+  });
+</script>
+</body>
+</html>
